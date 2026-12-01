@@ -81,13 +81,20 @@ These values describe the tested project configuration. They are not strict mini
 1. Create or import a Kali Linux virtual machine.
 2. Connect its network adapter to the internal network NS_LAN.
 3. Start Kali Linux.
-4. Ensure that Kali uses the IP address 192.168.10.100/24.
-5. Set the default gateway to 192.168.10.1.
+4. Configure the network adapter to obtain an IP address automatically using DHCP.
+5. Verify that Kali receives the following network settings:
+
+| Setting | Value |
+|---|---|
+| IP address | 192.168.10.100/24 |
+| Default gateway | 192.168.10.1 |
+| Network | 192.168.10.0/24 |
 
 Verify the network configuration:
 
 ```bash
 ip -br addr
+ip route
 ```
 
 Test connectivity to pfSense:
