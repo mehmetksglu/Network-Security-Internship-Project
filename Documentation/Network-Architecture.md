@@ -1,96 +1,262 @@
-# Network Architecture
+\# Network Architecture
 
-## 1. Project Overview
 
-This project aims to design and implement a segmented virtual network using pfSense. The network is divided into LAN, DMZ, and Management zones.
 
-Communication between network zones is controlled by firewall rules. Security will be evaluated through connectivity tests and network scanning using Kali Linux and Nmap.
+\## 1. Project Overview
 
-## 2. Virtual Environment
 
-The project uses the following virtual machines and systems:
 
-- pfSense CE 2.9.1
-- Ubuntu Server 24.04.5 LTS
-- Kali Linux
-- Oracle VirtualBox 7.2
+This project implements a segmented virtual network using pfSense CE. The network is divided into three security zones: LAN, DMZ, and Management.
 
-## 3. Network Architecture
 
-The virtual network contains four interfaces on the pfSense firewall.
 
-| Interface | Network | IP Address | Purpose |
+Firewall rules control communication between these zones. Security tests were performed using Kali Linux, Ubuntu Server, Nmap, and network connectivity tools.
+
+
+
+\## 2. Virtual Environment
+
+
+
+The project uses the following systems:
+
+
+
+\- Oracle VirtualBox 7.2.20
+
+\- pfSense CE 2.9.1
+
+\- Kali Linux
+
+\- Ubuntu Server 24.04.5 LTS
+
+\- Windows 11 host
+
+
+
+All network devices run in a virtual environment. No physical network hardware is required.
+
+
+
+\## 3. Network Architecture
+
+
+
+The pfSense firewall connects the three internal networks and the external WAN network.
+
+
+
+| Interface | VirtualBox Network | IP Address | Purpose |
+
 |---|---|---|---|
-| WAN | VirtualBox NAT | 10.0.2.15 | External connectivity |
-| LAN | NS_LAN | 192.168.10.1/24 | Internal network |
-| DMZ | NS_DMZ | 192.168.20.1/24 | Server network |
-| Management | Host-only | 192.168.43.2/24 | Firewall administration |
 
-### LAN
+| WAN | NAT | 10.0.2.15/24 | External connectivity |
 
-- Network: 192.168.10.0/24
-- pfSense address: 192.168.10.1
-- DHCP range: 192.168.10.100–192.168.10.199
-- Planned client: Kali Linux
+| LAN | NS\_LAN | 192.168.10.1/24 | Internal client network |
 
-### DMZ
+| DMZ | NS\_DMZ | 192.168.20.1/24 | Server network |
 
-- Network: 192.168.20.0/24
-- pfSense address: 192.168.20.1
-- Ubuntu Server address: 192.168.20.10
-- VirtualBox network: NS_DMZ
+| Management (OPT2) | Host-only | 192.168.43.2/24 | Firewall administration |
 
-### Management
 
-- Network: 192.168.43.0/24
-- Windows host address: 192.168.43.1
-- pfSense address: 192.168.43.2
 
-## 4. Ubuntu DMZ Server
+\### LAN Network
 
-Ubuntu Server 24.04.5 LTS was installed in a separate VirtualBox virtual machine.
 
-The server uses a static IP address:
 
-- IP address: 192.168.20.10/24
-- Default gateway: 192.168.20.1
-- Network interface: enp0s3
+\- Network: 192.168.10.0/24
 
-The NAT adapter was disabled after installation to ensure that the server communicates through the pfSense firewall.
+\- pfSense address: 192.168.10.1
 
-OpenSSH Server was installed during the Ubuntu setup.
+\- Kali Linux address: 192.168.10.100
 
-## 5. Initial Firewall Configuration
+\- VirtualBox network: NS\_LAN
 
-The following rules have been configured on the DMZ interface:
 
-1. Allow ICMP echo requests from the Ubuntu server to the pfSense firewall.
-2. Allow ICMP traffic from the Ubuntu server for connectivity testing.
-3. Allow DNS traffic (TCP/UDP port 53) from the Ubuntu server.
 
-The rules are limited to the Ubuntu server address where specified.
+\### DMZ Network
 
-## 6. Initial Connectivity Tests
 
-The following tests have been performed:
+
+\- Network: 192.168.20.0/24
+
+\- pfSense address: 192.168.20.1
+
+\- Ubuntu Server address: 192.168.20.10
+
+\- VirtualBox network: NS\_DMZ
+
+
+
+\### Management Network
+
+
+
+\- Network: 192.168.43.0/24
+
+\- Windows host address: 192.168.43.1
+
+\- pfSense address: 192.168.43.2
+
+\- VirtualBox network: Host-only
+
+
+
+\## 4. Virtual Machines
+
+
+
+\### pfSense Firewall
+
+
+
+pfSense CE 2.9.1 acts as the central firewall. It manages traffic between the network zones and provides firewall logging.
+
+
+
+\### Kali Linux
+
+
+
+Kali Linux is connected to the LAN network and is used for network scanning and security testing.
+
+
+
+\- IP address: 192.168.10.100
+
+\- Network: NS\_LAN
+
+
+
+\### Ubuntu DMZ Server
+
+
+
+Ubuntu Server 24.04.5 LTS is connected to the DMZ network.
+
+
+
+\- IP address: 192.168.20.10/24
+
+\- Default gateway: 192.168.20.1
+
+\- Network interface: enp0s3
+
+
+
+The server's NAT adapter was removed after installation. Its network traffic is handled through pfSense.
+
+
+
+OpenSSH Server is installed and used for SSH connectivity tests.
+
+
+
+\## 5. Firewall Configuration
+
+
+
+The following firewall rules were configured and tested:
+
+
+
+\### LAN Rules
+
+
+
+\- Block LAN access to the Ubuntu server's SSH service (TCP port 22).
+
+\- Block LAN access to the pfSense Management HTTPS interface (TCP port 443).
+
+
+
+\### DMZ Rules
+
+
+
+\- Block communication from the DMZ network to the LAN network.
+
+\- Allow the Ubuntu server to send ICMP requests to the pfSense firewall.
+
+\- Allow ICMP connectivity tests from the Ubuntu server.
+
+\- Allow DNS queries from the Ubuntu server.
+
+
+
+\### Management Rules
+
+
+
+\- Allow the Windows host (192.168.43.1) to access the pfSense web interface over HTTPS.
+
+
+
+The firewall rules were tested, and the corresponding firewall logs were checked.
+
+
+
+\## 6. Connectivity and Security Tests
+
+
 
 | Test | Result |
+
 |---|---|
+
 | Ubuntu to pfSense DMZ interface | Successful |
-| Ubuntu to 1.1.1.1 | Successful |
-| Ubuntu to google.com | Successful |
-| Ubuntu NAT adapter removal | Completed |
 
-## 7. Current Project Status
+| Ubuntu to internet using ICMP | Successful |
 
-The pfSense firewall and the Ubuntu DMZ server have been installed and configured.
+| Ubuntu DNS resolution | Successful |
 
-The next steps are:
+| LAN to DMZ SSH before blocking | Open |
 
-- Connect Kali Linux to the LAN network.
-- Configure and review firewall rules between network zones.
-- Test allowed and blocked communication.
-- Perform network scans using Nmap.
-- Analyze and document the test results.
+| LAN to DMZ SSH after blocking | Filtered |
 
-This document will be updated as the project progresses.
+| LAN to Management HTTPS after blocking | Filtered |
+
+| Windows host to pfSense HTTPS | Allowed |
+
+| DMZ to LAN ICMP after blocking | Blocked |
+
+| DMZ to LAN SSH after blocking | Blocked |
+
+| Firewall log verification | Successful |
+
+
+
+Nmap was used to scan services and ports. Netcat was used for SSH connectivity tests.
+
+
+
+\## 7. Project Status
+
+
+
+The virtual network has been implemented and the initial security tests have been completed.
+
+
+
+The project includes:
+
+
+
+\- Virtual network architecture
+
+\- pfSense firewall configuration
+
+\- LAN, DMZ, and Management separation
+
+\- Firewall rule implementation
+
+\- Network scanning and connectivity tests
+
+\- Firewall log analysis
+
+\- Screenshots and technical documentation
+
+
+
+Detailed test results are available in `Results/Firewall-Testing-Results.md`.
+
