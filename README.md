@@ -166,54 +166,31 @@ Detailed results are available in `Results/Firewall-Testing-Results.md`.
 
 
 
-\## 7. Project Structure
-
-
+## 7. Project Structure
 
 ```text
-
 Network-Security-Internship-Project/
-
 │
-
 ├── Configuration/
-
 │   ├── firewall-rules/
-
 │   └── Firewall-Rules.md
-
 │
-
 ├── Documentation/
-
+│   ├── Installation-Guide.md
 │   └── Network-Architecture.md
-
 │
-
 ├── Results/
-
 │   └── Firewall-Testing-Results.md
-
 │
-
 ├── Screenshots/
-
 │   ├── 01-pfsense-dashboard.png
-
 │   └── ...
-
 │
-
 ├── Scripts/
-
 │   └── Test-Commands.md
-
 │
-
 └── README.md
-
 ```
-
 
 
 \## 8. Requirements
@@ -232,29 +209,23 @@ Network-Security-Internship-Project/
 
 
 
-\## 9. Installation and Execution
+## 9. Installation and Execution
 
+Follow these steps to install and run the project:
 
+1. Install Oracle VirtualBox.
+2. Create the pfSense virtual machine and configure its network adapters.
+3. Create the LAN, DMZ, and Management networks.
+4. Install and configure Kali Linux in the LAN network.
+5. Install and configure Ubuntu Server in the DMZ network.
+6. Configure the pfSense firewall rules according to `Configuration/Firewall-Rules.md`.
+7. Follow the commands in `Scripts/Test-Commands.md` to perform connectivity and security tests.
+8. Compare the results with the documentation in the `Results` directory.
 
-1\. Install Oracle VirtualBox.
+For detailed installation and configuration instructions, refer to:
 
-2\. Create the pfSense virtual machine and configure its network adapters.
-
-3\. Create the LAN, DMZ, and Management networks.
-
-4\. Install and configure Kali Linux in the LAN network.
-
-5\. Install and configure Ubuntu Server in the DMZ network.
-
-6\. Configure the pfSense firewall rules according to `Configuration/Firewall-Rules.md`.
-
-7\. Follow the commands in `Scripts/Test-Commands.md` to perform connectivity and security tests.
-
-8\. Compare the results with the documentation in the `Results` directory.
-
-
-
-Refer to `Documentation/Network-Architecture.md` for the network configuration details.
+- `Documentation/Installation-Guide.md`
+- `Documentation/Network-Architecture.md`
 
 
 
