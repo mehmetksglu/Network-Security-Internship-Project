@@ -122,7 +122,7 @@ Purpose: Allows the Ubuntu server to test connectivity with the pfSense DMZ inte
 
 
 
-\### Rule 3: Allow Ubuntu DMZ Internet Access
+\### Rule 3: Allow Ubuntu DMZ ICMP Connectivity Tests
 
 
 
@@ -140,7 +140,7 @@ Purpose: Allows the Ubuntu server to test connectivity with the pfSense DMZ inte
 
 
 
-Purpose: Allows ICMP-based connectivity tests from the Ubuntu server.
+Purpose: Allows ICMP-based connectivity tests from the Ubuntu server. This rule does not permit all types of internet traffic.
 
 
 

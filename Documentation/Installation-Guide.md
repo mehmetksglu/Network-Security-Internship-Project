@@ -36,6 +36,8 @@ Also create a Host-only network for Management. In this project, the host-only n
 
 The pfSense WAN adapter uses VirtualBox NAT.
 
+In VirtualBox Network Manager, configure the Host-only network with the subnet 192.168.43.0/24. The Windows host uses 192.168.43.1, and pfSense uses 192.168.43.2. DHCP is disabled for this network.
+
 ## 4. Create the pfSense Virtual Machine
 
 1. Create a new virtual machine in VirtualBox.
@@ -90,6 +92,8 @@ These values describe the tested project configuration. They are not strict mini
 | Default gateway | 192.168.10.1 |
 | Network | 192.168.10.0/24 |
 
+Note: The IP address 192.168.10.100 is the address used in the tested project environment. The actual address may differ depending on the DHCP configuration.
+
 Verify the network configuration:
 
 ```bash
@@ -119,6 +123,13 @@ ping -c 4 192.168.10.1
 
 6. Remove or disable the additional NAT adapter after installation.
 7. Install OpenSSH Server if it is not already installed.
+
+```bash
+sudo apt update
+sudo apt install openssh-server -y
+sudo systemctl enable --now ssh
+sudo systemctl status ssh
+```
 
 Check the network configuration:
 
