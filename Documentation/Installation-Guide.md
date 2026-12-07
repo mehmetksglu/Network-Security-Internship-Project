@@ -2,15 +2,15 @@
 
 ## 1. Introduction
 
-This guide explains how to install and configure the virtual environment used in the Network Security Internship Project.
+This guide shows you how to install and configure the virtual environment from the Network Security Internship Project.
 
-The project uses pfSense as a firewall to separate a small virtual network into LAN, DMZ, and Management zones.
+pfSense works as the firewall here. It splits a small virtual network into LAN, DMZ and Management zones.
 
-All components run in Oracle VirtualBox. No physical network devices are required.
+Everything runs in Oracle VirtualBox. No physical network devices needed.
 
 ## 2. System Requirements
 
-The following software is required:
+You'll need this software:
 
 - Oracle VirtualBox 7.2 or later
 - pfSense CE 2.9.1
@@ -18,11 +18,11 @@ The following software is required:
 - Ubuntu Server 24.04.5 LTS
 - Windows 11 host
 
-A computer with enough memory and storage to run multiple virtual machines is required. The resources assigned to each VM depend on the host computer.
+You also need a computer with enough memory and storage to run several virtual machines. How much you give each VM depends on your host.
 
 ## 3. Create VirtualBox Networks
 
-Open VirtualBox and create the following internal networks:
+Open VirtualBox and create these internal networks:
 
 | Network Name | Type | Purpose |
 |---|---|---|
@@ -36,21 +36,21 @@ Also create a Host-only network for Management. In this project, the host-only n
 
 The pfSense WAN adapter uses VirtualBox NAT.
 
-In VirtualBox Network Manager, configure the Host-only network with the subnet 192.168.43.0/24. The Windows host uses 192.168.43.1, and pfSense uses 192.168.43.2. DHCP is disabled for this network.
+In VirtualBox Network Manager, set the Host-only network's subnet to 192.168.43.0/24. The Windows host gets 192.168.43.1 and pfSense gets 192.168.43.2. DHCP is off for this network.
 
 ## 4. Create the pfSense Virtual Machine
 
 1. Create a new virtual machine in VirtualBox.
 2. Attach the pfSense CE installation image.
-3. Assign suitable memory and CPU resources.
+3. Give it suitable memory and CPU resources.
 4. Add four network adapters:
    - Adapter 1: NAT (WAN)
    - Adapter 2: Internal Network - NS_LAN
    - Adapter 3: Internal Network - NS_DMZ
    - Adapter 4: Host-only Adapter (Management)
 5. Install pfSense CE.
-6. Assign the interfaces according to the network architecture.
-7. Configure the interface addresses:
+6. Assign the interfaces to match the network architecture.
+7. Set the interface addresses:
 
 | Interface | IP Address |
 |---|---|
@@ -61,7 +61,7 @@ In VirtualBox Network Manager, configure the Host-only network with the subnet 1
 
 ## 5. Virtual Machine Hardware Settings
 
-The following hardware settings were used in the project environment:
+These are the hardware settings I used:
 
 | Virtual Machine | RAM | CPU Cores |
 |---|---:|---:|
@@ -76,15 +76,15 @@ The following hardware settings were used in the project environment:
 
 The host computer runs Windows 11 with 16 GB of RAM.
 
-These values describe the tested project configuration. They are not strict minimum requirements. Resource settings may need to be adjusted depending on the host computer.
+This is just the setup I tested. It isn't a strict minimum, so you may need to adjust the resources for your own machine.
 
 ## 6. Create the Kali Linux Virtual Machine
 
 1. Create or import a Kali Linux virtual machine.
 2. Connect its network adapter to the internal network NS_LAN.
 3. Start Kali Linux.
-4. Configure the network adapter to obtain an IP address automatically using DHCP.
-5. Verify that Kali receives the following network settings:
+4. Set the network adapter to get an IP address automatically through DHCP.
+5. Check that Kali receives these network settings:
 
 | Setting | Value |
 |---|---|
@@ -92,16 +92,16 @@ These values describe the tested project configuration. They are not strict mini
 | Default gateway | 192.168.10.1 |
 | Network | 192.168.10.0/24 |
 
-Note: The IP address 192.168.10.100 is the address used in the tested project environment. The actual address may differ depending on the DHCP configuration.
+Note: 192.168.10.100 is the address from my test environment. Yours may be different, depending on the DHCP configuration.
 
-Verify the network configuration:
+Check the network configuration:
 
 ```bash
 ip -br addr
 ip route
 ```
 
-Test connectivity to pfSense:
+Test the connection to pfSense:
 
 ```bash
 ping -c 4 192.168.10.1
@@ -113,7 +113,7 @@ ping -c 4 192.168.10.1
 2. Attach the Ubuntu Server 24.04.5 installation image.
 3. Install Ubuntu Server.
 4. Connect its main network adapter to NS_DMZ.
-5. Configure a static IP address:
+5. Set a static IP address:
 
 | Setting | Value |
 |---|---|
@@ -121,8 +121,8 @@ ping -c 4 192.168.10.1
 | Gateway | 192.168.20.1 |
 | DNS | 192.168.20.1 |
 
-6. Remove or disable the additional NAT adapter after installation.
-7. Install OpenSSH Server if it is not already installed.
+6. Remove or disable the extra NAT adapter after installation.
+7. Install OpenSSH Server if it isn't there already.
 
 ```bash
 sudo apt update
@@ -137,7 +137,7 @@ Check the network configuration:
 ip -br addr
 ```
 
-Test connectivity to pfSense:
+Test the connection to pfSense:
 
 ```bash
 ping -c 4 192.168.20.1
@@ -145,17 +145,17 @@ ping -c 4 192.168.20.1
 
 ## 8. Configure pfSense Firewall Rules
 
-Access the pfSense web interface from the Windows host:
+Open the pfSense web interface from the Windows host:
 
 ```text
 https://192.168.43.2
 ```
 
-Configure the firewall rules described in:
+Set up the firewall rules described in:
 
 `Configuration/Firewall-Rules.md`
 
-The rules should control traffic between LAN, DMZ, and Management.
+The rules should control traffic between LAN, DMZ and Management.
 
 Keep the firewall enabled during testing.
 
@@ -176,21 +176,21 @@ The tests include:
 
 ## 10. Expected Results
 
-After applying the firewall rules:
+Once the firewall rules are applied:
 
-- LAN clients should not access the Ubuntu server's SSH service.
-- LAN clients should not access the pfSense Management HTTPS interface.
-- The Windows host should still access the pfSense web interface.
-- The DMZ server should not communicate with LAN devices.
-- Firewall logs should record blocked traffic.
+- LAN clients shouldn't be able to reach SSH on the Ubuntu server.
+- LAN clients shouldn't be able to reach the pfSense Management HTTPS interface.
+- The Windows host should still be able to open the pfSense web interface.
+- The DMZ server shouldn't be able to communicate with LAN devices.
+- Firewall logs should record the blocked traffic.
 
-Compare the actual results with:
+Compare your results with:
 
 `Results/Firewall-Testing-Results.md`
 
 ## 11. Additional Documentation
 
-For more information, refer to:
+For more information, see:
 
 - `Documentation/Network-Architecture.md` - network design and IP addresses.
 - `Configuration/Firewall-Rules.md` - firewall rules.
