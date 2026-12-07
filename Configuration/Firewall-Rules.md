@@ -6,7 +6,7 @@
 
 
 
-The virtual network is divided into three security zones:
+The virtual network is split into three security zones:
 
 
 
@@ -18,7 +18,7 @@ The virtual network is divided into three security zones:
 
 
 
-The pfSense firewall controls traffic between these zones. Firewall rules are used to allow required services and block unauthorized connections.
+pfSense controls the traffic between them. The rules let required services through and block unauthorized connections.
 
 
 
@@ -46,7 +46,7 @@ The pfSense firewall controls traffic between these zones. Firewall rules are us
 
 
 
-Purpose: Prevents devices in the LAN network from accessing the pfSense management interface over HTTPS.
+Purpose: Stops LAN devices from reaching the pfSense management interface over HTTPS.
 
 
 
@@ -70,7 +70,7 @@ Purpose: Prevents devices in the LAN network from accessing the pfSense manageme
 
 
 
-Purpose: Prevents LAN devices from accessing the Ubuntu DMZ server through SSH.
+Purpose: Stops LAN devices from getting into the Ubuntu DMZ server over SSH.
 
 
 
@@ -96,7 +96,7 @@ Purpose: Prevents LAN devices from accessing the Ubuntu DMZ server through SSH.
 
 
 
-Purpose: Prevents devices in the DMZ network from initiating connections to devices in the LAN network.
+Purpose: Stops DMZ devices from opening connections to anything on the LAN.
 
 
 
@@ -118,7 +118,7 @@ Purpose: Prevents devices in the DMZ network from initiating connections to devi
 
 
 
-Purpose: Allows the Ubuntu server to test connectivity with the pfSense DMZ interface.
+Purpose: Lets the Ubuntu server test its connection to the pfSense DMZ interface.
 
 
 
@@ -136,11 +136,9 @@ Purpose: Allows the Ubuntu server to test connectivity with the pfSense DMZ inte
 
 \- Destination: Any
 
-\- Description: Allow Ubuntu DMZ internet access
+\- Description: Allow Ubuntu DMZ ICMP connectivity tests
 
-
-
-Purpose: Allows ICMP-based connectivity tests from the Ubuntu server. This rule does not permit all types of internet traffic.
+Purpose: Lets the Ubuntu server run ICMP-based connectivity tests. It doesn't allow all types of internet traffic.
 
 
 
@@ -164,7 +162,7 @@ Purpose: Allows ICMP-based connectivity tests from the Ubuntu server. This rule 
 
 
 
-Purpose: Allows the Ubuntu server to send DNS queries.
+Purpose: Lets the Ubuntu server send DNS queries.
 
 
 
@@ -192,7 +190,7 @@ Purpose: Allows the Ubuntu server to send DNS queries.
 
 
 
-Purpose: Allows the Windows host to securely access the pfSense web management interface.
+Purpose: Gives the Windows host secure access to the pfSense web management interface.
 
 
 
@@ -200,9 +198,9 @@ Purpose: Allows the Windows host to securely access the pfSense web management i
 
 
 
-Traffic that does not match an explicitly permitted rule is handled by the pfSense default deny policy.
+If traffic doesn't match a rule that explicitly permits it, pfSense's default deny policy handles it.
 
 
 
-This helps prevent unauthorized communication between network zones.
+This helps keep zones from talking to each other without permission.
 

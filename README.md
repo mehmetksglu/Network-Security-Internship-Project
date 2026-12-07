@@ -6,28 +6,28 @@
 
 ## 1. Project Description
 
-This project focuses on improving network security through network segmentation and firewall configuration.
+I wanted to make a network safer by splitting it into separate zones and putting a firewall in charge of the traffic between them.
 
-A virtual network environment was designed and implemented using Oracle VirtualBox and pfSense CE to simulate a small company network.
+So I built a virtual environment with Oracle VirtualBox and pfSense CE. It stands in for a small company network with three security zones: LAN, DMZ and Management. Each one has its own job, and pfSense controls what moves between them through firewall rules.
 
-The network is divided into three security zones: LAN, DMZ, and Management. Communication between these zones is controlled by firewall rules.
-
-Security tests were performed using Kali Linux, Ubuntu Server, Nmap, and network connectivity tools to verify the firewall configuration and evaluate the effectiveness of the applied security rules.
+Once the network was set up, I tested it with Kali Linux, Ubuntu Server, Nmap and other network tools. I needed to know two things: did the rules work as intended, and were unwanted connections really blocked?
 
 ## 2. Project Objectives
 
-- Design and implement a segmented virtual network architecture.
-- Configure pfSense as the central firewall.
-- Separate the network into LAN, DMZ, and Management zones.
-- Control communication between network segments.
-- Identify available services using Nmap.
-- Test allowed and blocked network connections.
-- Analyze firewall logs and security test results.
-- Document the configuration and testing procedures.
+The main goals were:
+
+- Design and configure a segmented virtual network.
+- Install and configure pfSense as the central firewall.
+- Create separate LAN, DMZ and Management zones.
+- Control communication between the zones.
+- Use Nmap to check which network services are available.
+- Test both permitted and blocked connections.
+- Review firewall logs and analyse the test results.
+- Document the network configuration and testing process.
 
 ## 3. Network Architecture
 
-The virtual environment consists of three internal network zones and an external WAN connection.
+The virtual environment has three internal network zones and an external WAN connection.
 
 | Network Zone | Network Address | Description |
 |---|---|---|
@@ -46,6 +46,8 @@ The virtual environment consists of three internal network zones and an external
 
 ## 4. Tools and Technologies
 
+I used these tools and systems:
+
 - Oracle VirtualBox
 - pfSense CE 2.9.1
 - Kali Linux
@@ -57,30 +59,30 @@ The virtual environment consists of three internal network zones and an external
 
 ## 5. Security Implementation
 
-The following firewall rules were configured and tested:
+I set up firewall rules in pfSense to control traffic between the zones. These were the main ones:
 
-- Block LAN access to the DMZ server's SSH service.
-- Block LAN access to the Management HTTPS interface.
-- Block communication from the DMZ network to the LAN network.
-- Allow the Windows host to access the pfSense management interface.
-- Allow required DNS and connectivity tests from the Ubuntu DMZ server.
+- Block SSH connections from the LAN to the Ubuntu server in the DMZ.
+- Block access from the LAN to the pfSense Management HTTPS interface.
+- Block traffic from the DMZ to the LAN.
+- Allow the Windows host to access the pfSense Management interface.
+- Allow the DNS traffic and ICMP connectivity tests that the Ubuntu DMZ server needs.
 
-Firewall logs were examined to verify that traffic matched the intended rules.
+I also checked the pfSense firewall logs to confirm that the test traffic matched the rules I expected.
 
 ## 6. Security Testing
 
-The following tests were performed:
+Here's how I checked the firewall configuration:
 
-- Network connectivity tests between LAN, DMZ, and pfSense.
-- Nmap service and port scanning of the Ubuntu server.
-- SSH access testing with firewall rules enabled and disabled.
-- HTTPS access testing to the pfSense management interface.
-- DMZ-to-LAN ICMP and SSH blocking tests.
-- Firewall log analysis.
+- Tested connectivity between the LAN, DMZ and pfSense.
+- Scanned services and ports on the Ubuntu server with Nmap.
+- Checked SSH access before and after applying the firewall rules.
+- Tested HTTPS access to the pfSense Management interface.
+- Checked whether ICMP and SSH traffic from the DMZ to the LAN was blocked.
+- Reviewed firewall logs to verify the results.
 
-The results confirmed that the configured firewall rules successfully blocked the selected unauthorized connections while preserving the required management and connectivity access.
+The rules blocked the connections I'd picked. Management access and the permitted connectivity tests still worked.
 
-Detailed results are available in `Results/Firewall-Testing-Results.md`.
+You'll find the detailed test results in `Results/Firewall-Testing-Results.md`.
 
 ## 7. Project Structure
 
@@ -96,7 +98,7 @@ Network-Security-Internship-Project/
 ├── Screenshots/
 │   ├── 01-pfsense-dashboard.png
 │   ├── ...
-│   └── 23-dmz-to-lan-block-log.png
+│   └── 24-management-access-final.png
 ├── Scripts/
 │   └── Test-Commands.md
 └── README.md
@@ -104,37 +106,39 @@ Network-Security-Internship-Project/
 
 ## 8. Requirements
 
+To reproduce the environment, you'll need:
+
 - Oracle VirtualBox
 - pfSense CE installation image
 - Kali Linux virtual machine
-- Ubuntu Server 24.04.5 installation image
-- A computer capable of running multiple virtual machines
+- Ubuntu Server 24.04.5 LTS installation image
+- A computer with enough memory and processing power to run several virtual machines
 
 ## 9. Installation and Execution
 
-Follow these steps to install and run the project:
+To set up the environment:
 
 1. Install Oracle VirtualBox.
 2. Create the pfSense virtual machine and configure its network adapters.
-3. Create the LAN, DMZ, and Management networks.
-4. Install and configure Kali Linux in the LAN network.
-5. Install and configure Ubuntu Server in the DMZ network.
-6. Configure the pfSense firewall rules according to `Configuration/Firewall-Rules.md`.
-7. Follow the commands in `Scripts/Test-Commands.md` to perform connectivity and security tests.
-8. Compare the results with the documentation in the `Results` directory.
+3. Create the LAN, DMZ and Management networks.
+4. Install Kali Linux and connect it to the LAN.
+5. Install Ubuntu Server and connect it to the DMZ.
+6. Configure the pfSense firewall rules described in `Configuration/Firewall-Rules.md`.
+7. Run the commands listed in `Scripts/Test-Commands.md`.
+8. Compare your test results with the documentation in the `Results` directory.
 
-For detailed installation and configuration instructions, refer to:
+There are more detailed instructions in:
 
 - `Documentation/Installation-Guide.md`
 - `Documentation/Network-Architecture.md`
 
 ## 10. Project Status
 
-**Implementation and initial security testing completed.**
+**Implementation and initial security testing have been completed.**
 
-The virtual network was configured, firewall rules were implemented, and security tests were performed.
+The virtual network is configured, the firewall rules are applied and the planned security tests are done.
 
-The configuration, test commands, screenshots, and results are documented in this repository.
+The repository contains the configuration details, test commands, screenshots and test results.
 
 ## 11. Author
 

@@ -1,15 +1,14 @@
-
 # Network Architecture
 
 ## 1. Project Overview
 
-This project implements a segmented virtual network using pfSense CE. The network is divided into three security zones: LAN, DMZ, and Management.
+This project builds a segmented virtual network with pfSense CE. There are three security zones: LAN, DMZ and Management.
 
-Firewall rules control communication between these zones. Security tests were performed using Kali Linux, Ubuntu Server, Nmap, and network connectivity tools.
+Firewall rules decide how these zones talk to each other. I ran the security tests with Kali Linux, Ubuntu Server, Nmap and network connectivity tools.
 
 ## 2. Virtual Environment
 
-The project uses the following systems:
+The project uses these systems:
 
 - Oracle VirtualBox 7.2.20
 - pfSense CE 2.9.1
@@ -17,7 +16,7 @@ The project uses the following systems:
 - Ubuntu Server 24.04.5 LTS
 - Windows 11 host
 
-All network devices run in a virtual environment. No physical network hardware is required.
+All network devices are virtual. You don't need any physical network hardware.
 
 ## 3. Network Architecture
 
@@ -55,11 +54,11 @@ The pfSense firewall connects the three internal networks and the external WAN n
 
 ### pfSense Firewall
 
-pfSense CE 2.9.1 acts as the central firewall. It manages traffic between the network zones and provides firewall logging.
+pfSense CE 2.9.1 is the central firewall. It manages traffic between the zones and logs firewall activity.
 
 ### Kali Linux
 
-Kali Linux is connected to the LAN network and is used for network scanning and security testing.
+Kali Linux sits on the LAN. I use it for network scanning and security testing.
 
 - IP address: 192.168.10.100 (DHCP)
 - Network: NS_LAN
@@ -72,31 +71,31 @@ Ubuntu Server 24.04.5 LTS is connected to the DMZ network.
 - Default gateway: 192.168.20.1
 - Network interface: enp0s3
 
-The server's additional NAT adapter was removed after installation. Its network traffic is handled through pfSense.
+I removed the server's extra NAT adapter after installation. Its traffic now goes through pfSense.
 
-OpenSSH Server is installed and used for SSH connectivity tests.
+OpenSSH Server is installed for the SSH connectivity tests.
 
 ## 5. Firewall Configuration
 
-The following firewall rules were configured and tested:
+I configured and tested these firewall rules:
 
 ### LAN Rules
 
-- Block LAN access to the Ubuntu server's SSH service (TCP port 22).
+- Block LAN access to SSH on the Ubuntu server (TCP port 22).
 - Block LAN access to the pfSense Management HTTPS interface (TCP port 443).
 
 ### DMZ Rules
 
-- Block communication from the DMZ network to the LAN network.
+- Block traffic from the DMZ network to the LAN network.
 - Allow the Ubuntu server to send ICMP requests to the pfSense firewall.
 - Allow ICMP connectivity tests from the Ubuntu server.
 - Allow DNS queries from the Ubuntu server.
 
 ### Management Rules
 
-- Allow the Windows host (192.168.43.1) to access the pfSense web interface over HTTPS.
+- Allow the Windows host (192.168.43.1) to open the pfSense web interface over HTTPS.
 
-The firewall rules were tested, and the corresponding firewall logs were checked.
+I tested the rules and checked the matching firewall logs.
 
 ## 6. Connectivity and Security Tests
 
@@ -113,20 +112,20 @@ The firewall rules were tested, and the corresponding firewall logs were checked
 | DMZ to LAN SSH after blocking | Blocked |
 | Firewall log verification | Successful |
 
-Nmap was used to scan services and ports. Netcat was used for SSH connectivity tests.
+I used Nmap to scan services and ports, and Netcat for the SSH connectivity tests.
 
 ## 7. Project Status
 
-The virtual network has been implemented and the security tests have been completed.
+The virtual network is up and the security tests are done.
 
 The project includes:
 
 - Virtual network architecture
 - pfSense firewall configuration
-- LAN, DMZ, and Management separation
+- LAN, DMZ and Management separation
 - Firewall rule implementation
 - Network scanning and connectivity tests
 - Firewall log analysis
 - Screenshots and technical documentation
 
-Detailed test results are available in `Results/Firewall-Testing-Results.md`.
+You'll find the detailed test results in `Results/Firewall-Testing-Results.md`.
